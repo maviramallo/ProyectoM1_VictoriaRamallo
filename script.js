@@ -40,7 +40,3 @@ function crearPaleta() {
 
     return colores;
 }
-
-console.log("1. Prueba HEX individual:", generarColorHEX());
-console.log("2. Prueba HSL individual:", generarColorHSL());
-console.log("3. Prueba Paleta completa:", crearPaleta());
