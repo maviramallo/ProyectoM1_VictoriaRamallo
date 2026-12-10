@@ -25,7 +25,7 @@ function generarColorHSL() {
     const s = Math.floor(Math.random() * 71) + 20;  
     const l = Math.floor(Math.random() * 56) + 25;  
 
-    return `hsl (${h}, ${s}%, ${l}%)`;
+    return `hsl(${h}, ${s}%, ${l}%)`;
 }
 
 // === 3. CREADOR DEL ARRAY DE LA PALETA ===
