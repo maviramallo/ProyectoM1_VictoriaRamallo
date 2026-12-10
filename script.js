@@ -3,6 +3,8 @@ const selectSize = document.getElementById("palette-size");
 const selectFormat= document.getElementById("color-format");
 const generateBtn = document.getElementById("generate-btn");
 const paletteContainer = document.getElementById("palette-container");
+const toast = document.getElementById("toast");
+let toastTimeout;
 
 // === 1. GENERADOR DE COLOR HEXADECIMAL ===
 function generarColorHEX() {
@@ -43,7 +45,17 @@ function crearPaleta() {
     return colores;
 }
 
-// === 4. RENDERIZADO DINÁMICO EN EL DOM ===
+// === 4. MICROFEEDBACK VISUAL ===
+function mostrarToast(mensaje) {
+    toast.textContent = mensaje;
+    toast.classList.add("show");
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout (() => {
+        toast.classList.remove("show");
+    }, 2000);
+}
+
+// === 5. RENDERIZADO DINÁMICO EN EL DOM ===
 function renderizarPaleta () {
     paletteContainer.innerHTML = "";
     const paleta = crearPaleta();
@@ -65,10 +77,13 @@ function renderizarPaleta () {
         paletteContainer.appendChild(tarjeta);
         
     });
+
+    mostrarToast(`Paleta de ${paleta.length} colores (${selectFormat.value}) generada`)
 }
 
-// === 5. EVENTOS DE INTERACCIÓN (NUEVO) ===
+// === 6. EVENTOS DE INTERACCIÓN ===
 generateBtn.addEventListener("click", renderizarPaleta);
 selectSize.addEventListener("change", renderizarPaleta);
 selectFormat.addEventListener("change", renderizarPaleta);
 document.addEventListener("DOMContentLoaded", renderizarPaleta);
+
